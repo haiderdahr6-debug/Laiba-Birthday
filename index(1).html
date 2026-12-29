@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Laiba 🎂🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Quicksand,sans-serif;color:#6b2d4a;background:linear-gradient(160deg,#fff8ec,#ffdfe4 55%,#eaddff) fixed;min-height:100vh;text-align:center;overflow-x:hidden}
+.page{display:none;max-width:440px;margin:auto;min-height:100vh;padding:40px 20px 90px;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:in .8s}
+.page.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.96)}}
+h1,h2{font-family:'Dancing Script',cursive;color:#c2366b}
+h1{font-size:4rem}h2{font-size:2.2rem}
+button{font:700 1rem Quicksand,sans-serif;border:0;border-radius:40px;padding:14px 30px;background:#c2366b;color:#fff;box-shadow:0 8px 20px #c2366b44;cursor:pointer}
+.env{font-size:7rem;cursor:pointer;animation:bob 1.6s infinite alternate}
+@keyframes bob{to{transform:translateY(-14px) rotate(6deg)}}
+.hero{width:230px;height:290px;object-fit:cover;border:8px solid #fff;border-radius:150px 150px 20px 20px;box-shadow:0 12px 30px #c2366b33}
+.time{display:flex;gap:10px}
+.time div{background:#fffaf3;border-radius:18px;padding:12px;width:74px}
+.time b{display:block;font-size:1.7rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+figure{background:#fff;padding:7px;border-radius:12px;box-shadow:0 6px 16px #6b2d4a22;transform:rotate(-2deg);animation:in .8s backwards;cursor:pointer}
+figure:nth-child(even){transform:rotate(3deg)}
+figure:first-child{grid-column:1/-1;transform:none}
+figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+figcaption{font-size:.75rem;padding-top:5px}
+.card{width:100%;background:#fffaf3;border:2px dashed #eea9c0;border-radius:20px;padding:16px;cursor:pointer;animation:in .6s backwards;line-height:1.5}
+.card p{display:none;padding-top:8px}
+.card.open{background:#fff;border-style:solid}
+.card.open p{display:block;animation:in .5s}
+#cake{font-size:7rem;cursor:pointer;position:relative;margin-top:50px}
+#flame{position:absolute;top:-45px;left:50%;translate:-50%;font-size:3rem;animation:bob .4s infinite alternate}
+.hide{display:none!important}
+.spark{position:fixed;pointer-events:none;font-size:1.5rem;z-index:9;animation:boom 1.6s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(360deg) scale(1.6);opacity:0}}
+#big{position:fixed;inset:0;background:#3a1426ee;display:none;align-items:center;justify-content:center;z-index:8}
+#big img{max-width:92%;max-height:85%;border-radius:16px}
+#music{position:fixed;right:16px;bottom:16px;padding:12px 16px;z-index:7}
+</style>
+</head>
+<body>
+
+<section class="page on">
+ <p>A little surprise for you 🤍</p>
+ <div class="env" onclick="start()">💌</div>
+ <h2>Laiba, tap to open 🥹</h2>
+</section>
+
+<section class="page">
+ <h2>Happy Birthday</h2><h1>Laiba</h1>
+ <p>to my best friend 🎂💗</p>
+ <img class="hero" src="images/IMG-20261229-WA1451.jpg" alt="Birthday girl">
+ <p>there's a lot of love waiting 🌷</p>
+ <button onclick="next()">Next 🎀</button>
+</section>
+
+<section class="page">
+ <h2>Countdown to your special day 🎀</h2>
+ <p>3 January ✨</p>
+ <div class="time" id="time"></div>
+ <button onclick="next()">Our memories 📸</button>
+</section>
+
+<section class="page">
+ <h2>Our Beautiful Memories ✨</h2>
+ <p>and counting...</p>
+ <p>tap any photo to see it big 🥰</p>
+ <div class="grid" id="grid"></div>
+ <button onclick="next()">Next 💌</button>
+</section>
+
+<section class="page">
+ <h2>Tap the cards to read ✨</h2>
+ <p>tap each card to open it 🤍</p>
+ <div id="c1" style="display:contents"></div>
+ <button onclick="next()">More love 💗</button>
+</section>
+
+<section class="page">
+ <h2>A few more… 🌸</h2>
+ <div id="c2" style="display:contents"></div>
+ <button onclick="next()">Make a wish 🕯️</button>
+</section>
+
+<section class="page">
+ <h2>Make a wish, Laiba 🕯️</h2>
+ <p id="hint">tap the candle to blow it out 🥺</p>
+ <div id="cake" onclick="blow()"><span id="flame">🔥</span>🎂</div>
+ <div id="wish" class="hide">
+  <h2>Happy Birthday, my girl 🎂</h2>
+  <p>I love you more than words can explain. 💗</p><br>
+  <button onclick="surprise()">One more surprise 🎉</button>
+ </div>
+ <div id="last" class="hide">
+  <h1>🥳💖</h1>
+  <h2>You are my favourite person, Laiba!</h2>
+  <p>— with all my love, your best friend 🫶🏻♾️</p>
+ </div>
+</section>
+
+<div id="big" onclick="this.style.display='none'"><img alt=""></div>
+<button id="music" class="hide" onclick="toggle()">🎵</button>
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+const CARDS = [
+ ["Our Story 🎂","Happy Birthday to the person who has been a beautiful part of my life for the last 7 years. 🥹❤️🎂 Honestly, when I think about it, it feels unbelievable how someone who was once just a person I knew became someone whose presence became such an important part of my life. 🫂💗"],
+ ["Growing Together 🌱","We have literally grown together through these years — we’ve laughed until our stomachs hurt, shared things we probably wouldn’t tell anyone else, had stupid arguments, misunderstood each other, made up, supported each other, and created so many memories that I could never replace. 🥺✨ There were days when I didn’t even have the words to explain what I was feeling, but somehow having you around made things feel a little easier. And maybe you don’t realize it, but your presence has mattered to me more than you know. 🤍"],
+ ["Every Version of Me 🥺","Our friendship means you’ve seen so many versions of me — the happy me, the annoying me, the emotional me, the confused me, and even the version of me that didn’t know what she was doing with life 😭😂❤️ — and somehow, you stayed."],
+ ["My Person 💞","That is something I will always be grateful for. 🥹🫶🏻 People come and go, friendships change, and life takes everyone in different directions, but there is something so special about knowing that after all these years, I can still look at you and think, \"Yes, this is my person.\" 🫂💞 I don’t know what the future holds or where life will take us, but I genuinely hope that no matter how much we grow or how much life changes, there will always be a little piece of these years between us that never changes. ♾️❤️"],
+ ["You Deserve The World 🌷","I hope you know that you deserve every beautiful thing life has to offer. 🌷🤍 I hope you achieve the dreams you sometimes keep to yourself, I hope you find happiness in places you never expected, and I hope you always have people around you who love and appreciate you for exactly who you are. 🤲🏻🥹"],
+ ["Always Here For You 🫂","And whenever life feels difficult, I hope you remember that you have someone who will always be grateful for your existence and for every memory we have shared. 🫂💗"],
+ ["The Little Things 🤍","Thank you for all the little things you probably don’t even remember — every conversation, every laugh, every piece of advice, every time you listened, every random moment that somehow became a memory. 🥺❤️"],
+ ["Part of My Story 📖","Thank you for being part of my life for these beautiful years. I honestly wouldn’t trade our friendship for anything. You are not just my best friend; you are a part of my story, a part of some of my happiest memories, and someone I will always have a special place for in my heart. 🥹💗"],
+ ["So Grateful For You 🥰","So on your birthday, I just want to say: I’m so, so grateful for you. ❤️ Happy Birthday, my best friend. 🎂🥳 May this year bring you the kind of happiness that stays, the kind of peace that feels like home, and the kind of love and success you truly deserve. 🌸✨ I hope we’re still laughing about the same stupid things many, many years from now. 😂😭❤️"],
+ ["A Lifetime to Go ♾️","So many years have already passed, and I hope this is only the beginning of a lifetime of memories, inside jokes, late-night talks, arguments, forgiveness, laughter, and being there for each other through everything. 🫂♾️ No matter how old we get, a part of me will always be thankful that out of all the people in this world, I got to meet you and call you my best friend. 🥹❤️ Happy Birthday, my girl. I love you more than words can ever properly explain. 🎂💗🫶🏻✨"],
+ ["My Safe Place 🏡","You are that one person I can be completely myself with. No filter, no pretending, just me. 🥺🤍 Even our silences feel comfortable, and that is something I never want to lose. 🫂✨"],
+ ["Our Silly Side 😂","From laughing at things that weren’t even funny to understanding each other with just one look 👀😭 our craziness makes no sense to anyone else, and honestly, I love it that way. 🤪💗"],
+ ["My Prayer For You 🤲🏻","I pray that your heart stays light, your smile stays real, and every dua you whisper quietly gets accepted in the most beautiful way. 🤲🏻🌙 May sadness never stay with you for long. 🤍"],
+ ["Never Change 🌸","Please keep that kind heart, that pretty smile and that little bit of madness exactly as they are. 🌸😌 The world is softer with you in it, and my life is definitely happier. 🥹💗"]
+];
+// ===== PHOTO CAPTIONS (photo2 se photo15) =====
+const CAPS = ["Besties 💗","Us being us 😭💗","Dressed like a queen 👑","Selfie time 🤳✨","Our random moments 🧱😂","Night lights, pretty smile 🌙","Old school days 🎒🥹","Elegance level: 100 🌿","Birthday vibes 🎈","Pure sunshine ☀️","That smile though 🌸","My favourite human 🤍","Forever kind of friends ♾️","Cutie alert 🎀"];
+
+const $ = id => document.getElementById(id);
+const pages = document.querySelectorAll('.page');
+let current = 0;
+
+const PICS = "2391 3702 4677 6261 7469 8340 8454 9597 0613 0997 2230 2976 3229 4457 4787 5005 5988 6563 8109 9171 9541 9587 9855".split(" ");
+PICS.forEach((p,i) => {
+  const t = CAPS[i%CAPS.length];
+  const f = document.createElement('figure');
+  f.style.animationDelay = (i%8)*.12+'s';
+  f.innerHTML = `<img src="images/IMG-20261229-WA${p}.jpg" loading="eager" alt=""><figcaption>${t}</figcaption>`;
+  f.firstChild.onerror = () => f.remove();
+  f.onclick = () => { $('big').firstChild.src = f.firstChild.src; $('big').style.display='flex'; };
+  $('grid').append(f);
+});
+
+CARDS.forEach((t,i) => {
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.style.animationDelay = (i%7)*.12+'s';
+  d.innerHTML = `<b>${t[0]}</b><p>${t[1]}</p>`;
+  d.onclick = () => { d.classList.toggle('open'); burst(5,d); };
+  $(i<7?'c1':'c2').append(d);
+});
+
+function next(){
+  pages[current].classList.remove('on');
+  pages[++current].classList.add('on');
+  scrollTo(0,0);
+  burst(14);
+}
+
+function burst(n,el){
+  const r = el ? el.getBoundingClientRect() : {left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+  for(let i=0;i<n;i++){
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = ['✨','🌸','💗','⭐','🎀'][i%5];
+    s.style.left = r.left+r.width/2+'px';
+    s.style.top = r.top+r.height/2+'px';
+    s.style.setProperty('--x',(Math.random()-.5)*420+'px');
+    s.style.setProperty('--y',(Math.random()-.5)*600+'px');
+    document.body.append(s);
+    setTimeout(()=>s.remove(),1600);
+  }
+}
+
+// Music: song.mp3, warna Happy Birthday ki dhun
+let ctx, tune, playing = false;
+function melody(){
+  ctx = ctx || new AudioContext();
+  let t = ctx.currentTime;
+  [[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]].forEach(([f,d])=>{
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = f;
+    g.gain.setValueAtTime(.15,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+d*.5);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t+d*.5);
+    t += d*.5;
+  });
+}
+function play(){
+  playing = true;
+  $('song').play().catch(()=>{
+    if(!playing) return;
+    ctx && ctx.resume();
+    melody();
+    clearInterval(tune);
+    tune = setInterval(melody,14000);
+  });
+}
+function toggle(){
+  if(!playing) return play();
+  playing = false;
+  $('song').pause();
+  clearInterval(tune);
+  ctx && ctx.suspend();
+}
+function start(){ $('music').classList.remove('hide'); play(); next(); }
+
+function countdown(){
+  const now = new Date();
+  if(now.getMonth()==0 && now.getDate()==3){ $('time').innerHTML = '<h2>Aaj tumhara din hai! 🥳</h2>'; return; }
+  let y = now.getFullYear();
+  if(now > new Date(y,0,3)) y++;
+  const s = Math.floor((new Date(y,0,3)-now)/1000);
+  $('time').innerHTML = [[s/86400,'days'],[s/3600%24,'hours'],[s/60%60,'mins'],[s%60,'secs']]
+    .map(([v,l])=>`<div><b>${Math.floor(v)}</b>${l}</div>`).join('');
+}
+countdown(); setInterval(countdown,1000);
+
+function blow(){
+  if($('flame').classList.contains('hide')) return;
+  $('flame').classList.add('hide');
+  $('cake').innerHTML += '<div style="font-size:2.5rem;animation:in 1.5s">🌸🌷🌹🌷🌸</div>';
+  $('hint').textContent = 'Your wish is on its way ✨';
+  $('wish').classList.remove('hide');
+  burst(30,$('cake'));
+}
+function surprise(){
+  $('wish').classList.add('hide');
+  $('cake').classList.add('hide');
+  $('last').classList.remove('hide');
+  for(let i=0;i<4;i++) setTimeout(()=>burst(50),i*350);
+}
+</script>
+</body>
+</html>
